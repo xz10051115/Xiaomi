@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米商城</title>
+    <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+    <link rel="icon" type="image/x-icon" href="https://s01.mifile.cn/favicon.ico">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <i class="fas fa-mobile-alt"></i>
+                <span>小米商城</span>
+                <div class="student-info">
+                    学号：25216950308<br>姓名：郑桦
+                </div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" onclick="showPage('home'); return false;">首页</a></li>
+                    <li><a href="#" onclick="showPage('products'); return false;">手机</a></li>
+                    <li><a href="#" onclick="showPage('cart'); return false;">购物车</a></li>
+                    <li><a href="#" onclick="showPage('profile'); return false;">个人中心</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索商品..." id="search-input">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="cart-icon" onclick="showPage('cart'); return false;">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <div class="auth-buttons">
+                    <button id="login-btn" onclick="showPage('auth'); return false;">登录</button>
+                    <button id="register-btn" onclick="showPage('auth'); showAuthTab('register'); return false;">注册</button>
+                    <button id="logout-btn" style="display: none;" onclick="logout();">退出</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页 -->
+    <div id="home-page" class="page-container active">
+        <!-- 分类导航 -->
+        <div class="category-nav">
+            <ul>
+                <li><a href="#" class="active" onclick="filterProducts('all'); return false;">全部</a></li>
+                <li><a href="#" onclick="filterProducts('xiaomi'); return false;">Xiaomi系列</a></li>
+                <li><a href="#" onclick="filterProducts('redmi'); return false;">Redmi系列</a></li>
+                <li><a href="#" onclick="filterProducts('flagship'); return false;">旗舰机型</a></li>
+                <li><a href="#" onclick="filterProducts('budget'); return false;">性价比机型</a></li>
+                <li><a href="#" onclick="filterProducts('new'); return false;">新品上市</a></li>
+            </ul>
+        </div>
+        
+        <!-- 轮播图 -->
+        <div class="carousel">
+            <div class="carousel-slide active">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1480&q=80" alt="小米13 Ultra">
+                <div class="carousel-caption">
+                    <h2>Xiaomi 13 Ultra</h2>
+                    <p>徕卡光学全焦段四摄 | 一英寸可变光圈 | 徕卡专业街拍模式</p>
+                    <button class="carousel-btn" onclick="showProductDetail(1);">立即购买</button>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1480&q=80" alt="Redmi Note 12">
+                <div class="carousel-caption">
+                    <h2>Redmi Note 12 Turbo</h2>
+                    <p>狂暴引擎 超强性能释放</p>
+                    <button class="carousel-btn" onclick="showProductDetail(3);">立即购买</button>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Xiaomi 13 Pro">
+                <div class="carousel-caption">
+                    <h2>Xiaomi 13 Pro</h2>
+                    <p>全新第二代骁龙8｜徕卡专业光学镜头｜徕卡原生双画质</p>
+                    <button class="carousel-btn" onclick="showProductDetail(6);">立即购买</button>
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-control" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-control" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        
+        <!-- 热门商品 -->
+        <div class="title">
+            <span>热门手机</span>
+            <a href="#" class="more" onclick="showPage('products'); return false;">查看更多 <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <!-- 修复：修改了容器结构 -->
+        <div class="product-container">
+            <div class="big">
+                <a href="#" onclick="showProductDetail(1); return false;">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" class="photo">
+                </a>
+            </div>
+            
+            <div class="product-grid" id="product-grid">
+                <!-- 产品将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 手机页面 -->
+    <div id="products-page" class="page-container">
+        <div class="products-header">
+            <h1 class="products-title">小米手机</h1>
+            <div class="products-filter">
+                <select class="filter-select" id="brand-filter">
+                    <option value="all">全部品牌</option>
+                    <option value="xiaomi">Xiaomi系列</option>
+                    <option value="redmi">Redmi系列</option>
+                </select>
+                <select class="filter-select" id="price-filter">
+                    <option value="all">全部价格</option>
+                    <option value="0-1999">2000元以下</option>
+                    <option value="2000-3999">2000-3999元</option>
+                    <option value="4000-5999">4000-5999元</option>
+                    <option value="6000+">6000元以上</option>
+                </select>
+                <select class="filter-select" id="sort-filter">
+                    <option value="default">默认排序</option>
+                    <option value="price-asc">价格从低到高</option>
+                    <option value="price-desc">价格从高到低</option>
+                    <option value="newest">最新上市</option>
+                </select>
+                <button class="filter-btn" onclick="applyFilters()">
+                    <i class="fas fa-filter"></i> 筛选
+                </button>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="products-container">
+            <!-- 手机产品将通过JavaScript动态加载 -->
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- 分页将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 登录/注册页面 -->
+    <div id="auth-page" class="page-container">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="showAuthTab('login')">登录</div>
+                    <div class="auth-tab" onclick="showAuthTab('register')">注册</div>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">邮箱</label>
+                        <input type="email" id="login-email" placeholder="请输入邮箱" required>
+                        <div class="error-message" id="login-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" placeholder="请输入密码" required>
+                        <div class="error-message" id="login-password-error"></div>
+                    </div>
+                    
+                    <button type="button" class="auth-button" onclick="login()">登录</button>
+                    
+                </form>
+                
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">姓名</label>
+                        <input type="text" id="register-name" placeholder="请输入姓名" required>
+                        <div class="error-message" id="register-name-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">邮箱</label>
+                        <input type="email" id="register-email" placeholder="请输入邮箱" required>
+                        <div class="error-message" id="register-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">密码</label>
+                        <input type="password" id="register-password" placeholder="请输入密码（至少6位）" required>
+                        <div class="error-message" id="register-password-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">确认密码</label>
+                        <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
+                        <div class="error-message" id="register-confirm-password-error"></div>
+                    </div>
+                    
+                    <button type="button" class="auth-button" onclick="register()">注册</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商品详情页 -->
+    <div id="product-detail-page" class="page-container">
+        <div class="product-detail">
+            <div class="product-images">
+                <img id="main-product-image" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" class="main-image">
+                <div class="thumbnail-images">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" class="thumbnail active" onclick="changeProductImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" class="thumbnail" onclick="changeProductImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" class="thumbnail" onclick="changeProductImage(this.src)">
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title" id="product-detail-title">Xiaomi 13 Ultra</h1>
+                <p class="product-description" id="product-detail-description">徕卡光学全焦段四摄 | 一英寸可变光圈 | 徕卡专业街拍模式 | 第二代骁龙8移动平台 | 2K专业原色屏 | 小米澎湃电池管理系统</p>
+                
+                <div class="product-specs">
+                    <h3>产品规格</h3>
+                    <ul id="product-specs">
+                        <li>处理器：第二代骁龙8移动平台</li>
+                        <li>屏幕：6.73英寸 2K OLED 超视感屏</li>
+                        <li>摄像头：徕卡四摄，主摄1英寸大底</li>
+                        <li>电池：5000mAh，90W有线快充，50W无线快充</li>
+                        <li>内存：12GB+256GB / 16GB+512GB</li>
+                    </ul>
+                </div>
+                
+                <div class="product-price" id="product-detail-price">5999元起</div>
+                
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                        <input type="text" class="quantity-input" value="1" id="product-quantity" readonly>
+                        <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                    
+                    <button class="buy-now" onclick="addToCartFromDetail()">加入购物车</button>
+                    <button class="buy-now" onclick="buyNow()">立即购买</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物车页面 -->
+    <div id="cart-page" class="page-container">
+        <div class="cart-container">
+            <div class="cart-header">
+                <h2 class="cart-title">我的购物车</h2>
+                <button class="clear-cart" onclick="clearCart()">清空购物车</button>
+            </div>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- 购物车商品将通过JavaScript动态加载 -->
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>商品总价</span>
+                    <span id="subtotal">0元</span>
+                </div>
+                <div class="summary-row">
+                    <span>运费</span>
+                    <span id="shipping">0元</span>
+                </div>
+                <div class="summary-row">
+                    <span>优惠</span>
+                    <span id="discount">-0元</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>应付总额</span>
+                    <span id="total">0元</span>
+                </div>
+                
+                <button class="checkout-button" onclick="checkout()">去结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单页面 -->
+    <div id="order-page" class="page-container">
+        <div class="order-container">
+            <div class="order-steps">
+                <div class="order-step active">
+                    <div class="step-number">1</div>
+                    <div class="step-title">确认订单</div>
+                </div>
+                <div class="order-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">支付</div>
+                </div>
+                <div class="order-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">完成</div>
+                </div>
+            </div>
+            
+            <div class="order-section">
+                <h3>收货地址</h3>
+                <div id="address-list">
+                    <!-- 地址将通过JavaScript动态加载 -->
+                </div>
+                <button class="add-address" onclick="addNewAddress()">+ 添加新地址</button>
+            </div>
+            
+            <div class="order-section">
+                <h3>支付方式</h3>
+                <div id="payment-methods">
+                    <!-- 支付方式将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            
+            <div class="order-section">
+                <h3>订单信息</h3>
+                <div id="order-items">
+                    <!-- 订单商品将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>商品总价</span>
+                    <span id="order-subtotal">0元</span>
+                </div>
+                <div class="summary-row">
+                    <span>运费</span>
+                    <span id="order-shipping">0元</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>应付总额</span>
+                    <span id="order-total">0元</span>
+                </div>
+            </div>
+            
+            <div class="order-actions">
+                <button class="back-button" onclick="showPage('cart'); return false;">返回购物车</button>
+                <button class="continue-button" onclick="submitOrder()">提交订单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结算页面 -->
+    <div id="confirmation-page" class="page-container">
+        <div class="confirmation-container">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h2 class="confirmation-title">订单提交成功！</h2>
+            
+            <p class="confirmation-message">
+                感谢您的购买！订单已成功提交，我们将在24小时内处理您的订单。
+                您可以在个人中心的"订单历史"中查看订单状态。
+            </p>
+            
+            <div class="order-details">
+                <h3>订单详情</h3>
+                <p>订单编号：<span class="order-number" id="order-number">MI20230615001</span></p>
+                <p>预计送达时间：3-5个工作日</p>
+                <p>支付金额：<span id="confirmation-total">0元</span></p>
+            </div>
+            
+            <button class="continue-shopping" onclick="showPage('home'); return false;">继续购物</button>
+        </div>
+    </div>
+
+    <!-- 个人中心页 -->
+    <div id="profile-page" class="page-container">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div class="profile-name" id="profile-name">未登录</div>
+                        <div class="profile-email" id="profile-email">请先登录</div>
+                        <div class="student-id" id="profile-student-id">学号：25216950308</div>
+                    </div>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li><a href="#" class="active" onclick="showProfileSection('orders'); return false;">订单历史</a></li>
+                    <li><a href="#" onclick="showProfileSection('addresses'); return false;">收货地址</a></li>
+                    <li><a href="#" onclick="showProfileSection('settings'); return false;">账户设置</a></li>
+                    <li><a href="#" onclick="showProfileSection('developer'); return false;">开发者信息</a></li>
+                </ul>
+            </div>
+            
+            <div class="profile-content">
+                <div id="orders-section" class="profile-section active">
+                    <h2>订单历史</h2>
+                    <div id="order-history">
+                        <!-- 订单历史将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+                
+                <div id="addresses-section" class="profile-section">
+                    <h2>收货地址</h2>
+                    <div id="profile-addresses">
+                        <!-- 地址将通过JavaScript动态加载 -->
+                    </div>
+                    <button class="add-address" onclick="addNewAddress()">+ 添加新地址</button>
+                </div>
+                
+                <div id="settings-section" class="profile-section">
+                    <h2>账户设置</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="profile-name-input">姓名</label>
+                            <input type="text" id="profile-name-input" placeholder="请输入姓名">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-email-input">邮箱</label>
+                            <input type="email" id="profile-email-input" placeholder="请输入邮箱">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-phone-input">手机号</label>
+                            <input type="tel" id="profile-phone-input" placeholder="请输入手机号">
+                        </div>
+                        
+                        <button type="button" class="auth-button">保存更改</button>
+                    </form>
+                </div>
+                
+                <div id="developer-section" class="profile-section">
+                    <h2>开发者信息</h2>
+                    <div class="developer-note">
+                        <h3>项目信息</h3>
+                        <p><strong>项目名称：</strong>小米商城购物网站</p>
+                        <p><strong>开发者：</strong>郑桦</p>
+                        <p><strong>学号：</strong>25216950308</p>
+                        <p><strong>完成时间：</strong>2023年6月</p>
+                        
+                        <h3>项目功能</h3>
+                        <ul>
+                            <li>响应式设计，适配各种设备</li>
+                            <li>用户注册登录系统</li>
+                            <li>商品展示与分类</li>
+                            <li>购物车功能（增删改查）</li>
+                            <li>订单管理系统</li>
+                            <li>个人中心页面</li>
+                            <li>表单验证与数据持久化</li>
+                        </ul>
+                        
+                        <h3>使用技术</h3>
+                        <ul>
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Flexbox & Grid布局</li>
+                            <li>LocalStorage数据存储</li>
+                            <li>AJAX模拟数据交互</li>
+                            <li>Font Awesome图标</li>
+                            <li>Google Fonts字体</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>小米商城</h3>
+                <ul>
+                    <li><a href="#">关于小米</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">投资者关系</a></li>
+                    <li><a href="#">企业社会责任</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>帮助支持</h3>
+                <ul>
+                    <li><a href="#">售后服务</a></li>
+                    <li><a href="#">使用指南</a></li>
+                    <li><a href="#">在线客服</a></li>
+                    <li><a href="#">维修网点</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <ul>
+                    <li><a href="#">新浪微博</a></li>
+                    <li><a href="#">微信公众号</a></li>
+                    <li><a href="#">抖音</a></li>
+                    <li><a href="#">小米社区</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>客服电话：400-100-5678</li>
+                    <li>周一至周日 9:00-18:00</li>
+                    <li>邮箱：market@xiaomi.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 小米公司 版权所有 | 京ICP备10046444号 | 京公网安备11010802020134号</p>
+            <div class="student-signature">
+                项目开发者：郑桦 | 学号：25216950308 | 小米商城购物网站课程设计
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 全局变量
+        let currentUser = null;
+        let products = [];
+        let cart = [];
+        let currentSlide = 0;
+        let slides = document.querySelectorAll('.carousel-slide');
+        let currentPage = 1;
+        const productsPerPage = 8;
+        
+        // 模拟产品数据
+        const productData = [
+            {
+                id: 1,
+                name: "Xiaomi 13 Ultra",
+                category: ["xiaomi", "flagship", "new"],
+                description: "徕卡光学全焦段四摄| 一英寸可变光圈| 徕卡专业街拍模式",
+                price: 5999,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["第二代骁龙8", "12GB+256GB", "徕卡四摄", "2K OLED屏"],
+                rating: 4.8,
+                ratingCount: 1250,
+                badge: "新品"
+            },
+            {
+                id: 2,
+                name: "Redmi Note 12 Pro 极速版",
+                category: ["redmi", "budget"],
+                description: "高通骁龙778G，OLED柔性直屏+一亿像素",
+                price: 1699,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["骁龙778G", "8GB+128GB", "一亿像素", "OLED屏"],
+                rating: 4.5,
+                ratingCount: 890,
+                badge: "热销"
+            },
+            {
+                id: 3,
+                name: "Redmi Note 12 Turbo",
+                category: ["redmi", "budget", "new"],
+                description: "狂暴引擎 超强性能释放",
+                price: 1999,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["骁龙7+ Gen2", "12GB+256GB", "6400万像素", "120Hz OLED"],
+                rating: 4.6,
+                ratingCount: 760,
+                badge: "新品"
+            },
+            {
+                id: 4,
+                name: "Xiaomi 13 限量定制色",
+                category: ["xiaomi", "flagship"],
+                description: "全新第二代骁龙8｜徕卡专业光学镜头｜徕卡原生双画质 | 6.36″超窄边屏幕｜67W小米澎湃秒充｜徕卡75mm长焦镜头",
+                price: 4999,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["第二代骁龙8", "12GB+256GB", "徕卡三摄", "67W快充"],
+                rating: 4.7,
+                ratingCount: 980,
+                badge: "限量"
+            },
+            {
+                id: 5,
+                name: "Redmi K60",
+                category: ["redmi", "budget"],
+                description: "骁龙8+｜2K 高光直屏｜5500mAh+67W闪充",
+                price: 2499,
+                originalPrice: 2699,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["骁龙8+", "12GB+256GB", "2K屏", "5500mAh"],
+                rating: 4.6,
+                ratingCount: 1120,
+                badge: "热销"
+            },
+            {
+                id: 6,
+                name: "Xiaomi 13 Pro",
+                category: ["xiaomi", "flagship"],
+                description: "全新第二代骁龙8｜徕卡专业光学镜头｜徕卡原生双画质 | 2K 专业原色屏｜120W小米澎湃秒充 ｜徕卡75mm长焦镜头",
+                price: 4999,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["第二代骁龙8", "12GB+256GB", "徕卡三摄", "120W快充"],
+                rating: 4.8,
+                ratingCount: 1050,
+                badge: "旗舰"
+            },
+            {
+                id: 7,
+                name: "Redmi K60 Pro",
+                category: ["redmi"],
+                description: "【第二代骁龙8】狂暴引擎",
+                price: 3299,
+                originalPrice: 3599,
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["第二代骁龙8", "12GB+256GB", "2K屏", "120W快充"],
+                rating: 4.7,
+                ratingCount: 870,
+                badge: "热销"
+            },
+            {
+                id: 8,
+                name: "Xiaomi 13",
+                category: ["xiaomi"],
+                description: "全新第二代骁龙8｜徕卡专业光学镜头｜徕卡原生双画质 | 6.36″超窄边屏幕｜67W小米澎湃秒充｜徕卡75mm长焦镜头",
+                price: 3999,
+                originalPrice: 0,
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                specs: ["第二代骁龙8", "8GB+128GB", "徕卡三摄", "67W快充"],
+                rating: 4.7,
+                ratingCount: 1340,
+                badge: "热销"
+            }
+        ];
+        
+        // 模拟用户数据
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载产品数据
+            products = productData;
+            
+            // 从本地存储加载购物车
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+            updateCartCount();
+            
+            // 从本地存储加载当前用户
+            currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            updateUserUI();
+            
+            // 渲染首页产品
+            renderHomeProducts(products.slice(0, 6));
+            
+            // 渲染手机页面
+            renderPhoneProducts();
+            
+            // 自动轮播
+            setInterval(nextSlide, 5000);
+            
+            // 显示首页
+            showPage('home');
+            
+            // 设置个人中心的学号信息
+            document.getElementById('profile-student-id').textContent = "学号：25216950308";
+            
+            // 为搜索框添加回车键支持
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchProducts();
+                    }
+                });
+            }
+        });
+        
+        // 页面切换函数
+        function showPage(pageId) {
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('.page-container');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // 显示目标页面
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // 更新导航栏活动状态
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            if (pageId === 'home') {
+                document.querySelector('nav a').classList.add('active');
+            } else if (pageId === 'products') {
+                document.querySelectorAll('nav a')[1].classList.add('active');
+            } else if (pageId === 'cart') {
+                document.querySelectorAll('nav a')[2].classList.add('active');
+                renderCart();
+            } else if (pageId === 'profile') {
+                document.querySelectorAll('nav a')[3].classList.add('active');
+                if (currentUser) {
+                    loadProfileData();
+                } else {
+                    showPage('auth');
+                }
+            }
+        }
+        
+        // 轮播图功能
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // 渲染首页产品
+        function renderHomeProducts(productsToRender) {
+            const productGrid = document.getElementById('product-grid');
+            if (!productGrid) return;
+            
+            productGrid.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-card-small';
+                productElement.innerHTML = `
+                    <a href="#" onclick="showProductDetail(${product.id}); return false;">
+                        <img src="${product.image}" alt="${product.name}">
+                        <p>${product.name}</p>
+                        <p class="desc">${product.description}</p>
+                        <p class="price">
+                            <span>${product.price}元起</span>
+                            ${product.originalPrice ? `<span class="num">${product.originalPrice}元</span>` : ''}
+                        </p>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">加入购物车</button>
+                    </a>
+                `;
+                productGrid.appendChild(productElement);
+            });
+        }
+        
+        // 渲染手机页面产品
+        function renderPhoneProducts(filteredProducts = null, page = 1) {
+            const productsContainer = document.getElementById('products-container');
+            const paginationContainer = document.getElementById('pagination');
+            
+            if (!productsContainer) return;
+            
+            // 获取当前过滤条件
+            const brandFilter = document.getElementById('brand-filter')?.value || 'all';
+            const priceFilter = document.getElementById('price-filter')?.value || 'all';
+            const sortFilter = document.getElementById('sort-filter')?.value || 'default';
+            
+            // 过滤产品
+            let productsToRender = filteredProducts || products;
+            
+            // 品牌过滤
+            if (brandFilter !== 'all') {
+                productsToRender = productsToRender.filter(product => 
+                    product.category.includes(brandFilter)
+                );
+            }
+            
+            // 价格过滤
+            if (priceFilter !== 'all') {
+                if (priceFilter === '0-1999') {
+                    productsToRender = productsToRender.filter(product => product.price < 2000);
+                } else if (priceFilter === '2000-3999') {
+                    productsToRender = productsToRender.filter(product => product.price >= 2000 && product.price <= 3999);
+                } else if (priceFilter === '4000-5999') {
+                    productsToRender = productsToRender.filter(product => product.price >= 4000 && product.price <= 5999);
+                } else if (priceFilter === '6000+') {
+                    productsToRender = productsToRender.filter(product => product.price >= 6000);
+                }
+            }
+            
+            // 排序
+            if (sortFilter === 'price-asc') {
+                productsToRender.sort((a, b) => a.price - b.price);
+            } else if (sortFilter === 'price-desc') {
+                productsToRender.sort((a, b) => b.price - a.price);
+            } else if (sortFilter === 'newest') {
+                // 假设id越大越新
+                productsToRender.sort((a, b) => b.id - a.id);
+            }
+            
+            // 如果没有产品
+            if (productsToRender.length === 0) {
+                productsContainer.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-search"></i>
+                        <p>没有找到相关商品</p>
+                        <p style="font-size: 14px; margin-top: 10px;">尝试调整筛选条件或搜索其他关键词</p>
+                    </div>
+                `;
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            // 计算分页
+            const totalPages = Math.ceil(productsToRender.length / productsPerPage);
+            const startIndex = (page - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const pagedProducts = productsToRender.slice(startIndex, endIndex);
+            
+            // 清空容器
+            productsContainer.innerHTML = '';
+            
+            // 渲染产品卡片
+            pagedProducts.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-card';
+                productElement.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-desc">${product.description}</p>
+                        
+                        <div class="product-specs">
+                            ${product.specs ? product.specs.map(spec => `<span class="spec-tag">${spec}</span>`).join('') : ''}
+                        </div>
+                        
+                        <div class="product-price-container">
+                            <div>
+                                <span class="product-price">${product.price}元</span>
+                                ${product.originalPrice ? `<span class="original-price">${product.originalPrice}元</span>` : ''}
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${product.rating}</span>
+                                <span class="rating-count">(${product.ratingCount})</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="view-detail-btn" onclick="showProductDetail(${product.id})">查看详情</button>
+                            <button class="add-cart-btn" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsContainer.appendChild(productElement);
+            });
+            
+            // 渲染分页
+            renderPagination(totalPages, page);
+        }
+        
+        // 渲染分页
+        function renderPagination(totalPages, currentPage) {
+            const paginationContainer = document.getElementById('pagination');
+            if (!paginationContainer) return;
+            
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // 上一页按钮
+            if (currentPage > 1) {
+                paginationHTML += `<div class="page-btn" onclick="goToPage(${currentPage - 1})"><i class="fas fa-chevron-left"></i></div>`;
+            }
+            
+            // 页码按钮
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            // 调整起始页
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // 第一页
+            if (startPage > 1) {
+                paginationHTML += `<div class="page-btn" onclick="goToPage(1)">1</div>`;
+                if (startPage > 2) {
+                    paginationHTML += `<span class="page-dots">...</span>`;
+                }
+            }
+            
+            // 中间页码
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<div class="page-btn active">${i}</div>`;
+                } else {
+                    paginationHTML += `<div class="page-btn" onclick="goToPage(${i})">${i}</div>`;
+                }
+            }
+            
+            // 最后一页
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    paginationHTML += `<span class="page-dots">...</span>`;
+                }
+                paginationHTML += `<div class="page-btn" onclick="goToPage(${totalPages})">${totalPages}</div>`;
+            }
+            
+            // 下一页按钮
+            if (currentPage < totalPages) {
+                paginationHTML += `<div class="page-btn" onclick="goToPage(${currentPage + 1})"><i class="fas fa-chevron-right"></i></div>`;
+            }
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+        
+        // 跳转到指定页
+        function goToPage(page) {
+            currentPage = page;
+            renderPhoneProducts(null, page);
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            currentPage = 1;
+            renderPhoneProducts();
+        }
+        
+        // 产品筛选（首页）
+        function filterProducts(category) {
+            let filteredProducts;
+            
+            if (category === 'all') {
+                filteredProducts = products;
+            } else {
+                filteredProducts = products.filter(product => 
+                    product.category.includes(category)
+                );
+            }
+            
+            renderHomeProducts(filteredProducts.slice(0, 6));
+            
+            // 更新分类导航活动状态
+            const categoryLinks = document.querySelectorAll('.category-nav a');
+            categoryLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // 搜索产品
+        window.searchProducts = function() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                if (document.getElementById('home-page').classList.contains('active')) {
+                    renderHomeProducts(products.slice(0, 6));
+                } else if (document.getElementById('products-page').classList.contains('active')) {
+                    renderPhoneProducts();
+                }
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) || 
+                product.description.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredProducts.length === 0) {
+                alert('没有找到相关商品！');
+                return;
+            }
+            
+            // 根据当前页面显示搜索结果
+            if (document.getElementById('home-page').classList.contains('active')) {
+                renderHomeProducts(filteredProducts.slice(0, 6));
+            } else if (document.getElementById('products-page').classList.contains('active')) {
+                renderPhoneProducts(filteredProducts);
+            }
+        };
+        
+        // 显示产品详情
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            document.getElementById('product-detail-title').textContent = product.name;
+            document.getElementById('product-detail-description').textContent = product.description;
+            document.getElementById('product-detail-price').textContent = product.price + '元起';
+            
+            // 设置主图片
+            document.getElementById('main-product-image').src = product.image;
+            
+            // 更新缩略图活动状态
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => thumb.classList.remove('active'));
+            thumbnails[0].classList.add('active');
+            
+            // 存储当前查看的产品ID
+            document.getElementById('product-detail-page').dataset.productId = productId;
+            
+            showPage('product-detail');
+        }
+        
+        // 切换产品图片
+        function changeProductImage(src) {
+            document.getElementById('main-product-image').src = src;
+            
+            // 更新缩略图活动状态
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => thumb.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // 修改产品数量
+        function changeQuantity(change) {
+            const quantityInput = document.getElementById('product-quantity');
+            let quantity = parseInt(quantityInput.value);
+            
+            quantity += change;
+            
+            if (quantity < 1) quantity = 1;
+            if (quantity > 99) quantity = 99;
+            
+            quantityInput.value = quantity;
+        }
+        
+        // 添加到购物车
+        function addToCart(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // 检查是否已存在
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: quantity
+                });
+            }
+            
+            // 保存到本地存储
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // 更新购物车图标
+            updateCartCount();
+            
+            // 显示反馈
+            alert('已添加到购物车！');
+        }
+        
+        // 从详情页添加到购物车
+        function addToCartFromDetail() {
+            const productId = parseInt(document.getElementById('product-detail-page').dataset.productId);
+            const quantity = parseInt(document.getElementById('product-quantity').value);
+            
+            addToCart(productId, quantity);
+        }
+        
+        // 立即购买
+        function buyNow() {
+            const productId = parseInt(document.getElementById('product-detail-page').dataset.productId);
+            const quantity = parseInt(document.getElementById('product-quantity').value);
+            
+            // 清空购物车并添加当前商品
+            cart = [{
+                id: productId,
+                name: products.find(p => p.id === productId).name,
+                price: products.find(p => p.id === productId).price,
+                image: products.find(p => p.id === productId).image,
+                quantity: quantity
+            }];
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // 跳转到订单页面
+            showPage('order');
+            renderOrderPage();
+        }
+        
+        // 更新购物车数量显示
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+        
+        // 渲染购物车
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">购物车是空的</p>';
+                updateCartSummary();
+                return;
+            }
+            
+            cart.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-desc">${products.find(p => p.id === item.id)?.description || ''}</div>
+                        <div class="cart-item-price">${item.price}元</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, -1)">-</button>
+                            <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                            <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, 1)">+</button>
+                        </div>
+                        <div class="cart-item-total">${item.price * item.quantity}元</div>
+                        <button class="remove-item" onclick="removeCartItem(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+            
+            updateCartSummary();
+        }
+        
+        // 更新购物车商品数量
+        function updateCartItemQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity < 1) {
+                cart[index].quantity = 1;
+            }
+            
+            if (cart[index].quantity > 99) {
+                cart[index].quantity = 99;
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+        
+        // 移除购物车商品
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+        
+        // 清空购物车
+        function clearCart() {
+            if (confirm('确定要清空购物车吗？')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+            }
+        }
+        
+        // 更新购物车摘要
+        function updateCartSummary() {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? (subtotal >= 99 ? 0 : 10) : 0;
+            const discount = subtotal >= 5000 ? 200 : 0;
+            const total = subtotal + shipping - discount;
+            
+            document.getElementById('subtotal').textContent = subtotal + '元';
+            document.getElementById('shipping').textContent = shipping + '元';
+            document.getElementById('discount').textContent = '-' + discount + '元';
+            document.getElementById('total').textContent = total + '元';
+        }
+        
+        // 结算
+        function checkout() {
+            if (cart.length === 0) {
+                alert('购物车是空的，无法结算！');
+                return;
+            }
+            
+            if (!currentUser) {
+                alert('请先登录！');
+                showPage('auth');
+                return;
+            }
+            
+            showPage('order');
+            renderOrderPage();
+        }
+        
+        // 渲染订单页面
+        function renderOrderPage() {
+            // 渲染地址
+            renderAddressList('address-list');
+            
+            // 渲染支付方式
+            renderPaymentMethods();
+            
+            // 渲染订单商品
+            renderOrderItems();
+            
+            // 计算订单总额
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? (subtotal >= 99 ? 0 : 10) : 0;
+            const total = subtotal + shipping;
+            
+            document.getElementById('order-subtotal').textContent = subtotal + '元';
+            document.getElementById('order-shipping').textContent = shipping + '元';
+            document.getElementById('order-total').textContent = total + '元';
+        }
+        
+        // 渲染地址列表
+        function renderAddressList(containerId) {
+            const container = document.getElementById(containerId);
+            
+            // 模拟地址数据
+            const addresses = [
+                { id: 1, name: '张三', phone: '13800138000', address: '北京市海淀区中关村大街1号', isDefault: true },
+                { id: 2, name: '张三', phone: '13800138001', address: '上海市浦东新区张江高科技园区', isDefault: false }
+            ];
+            
+            let html = '';
+            addresses.forEach(address => {
+                html += `
+                    <div class="address-item" style="margin-bottom: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; background-color: ${address.isDefault ? '#f5f5f5' : 'white'}">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <strong>${address.name}</strong> ${address.phone}
+                                ${address.isDefault ? '<span style="background-color: #ff6700; color: white; padding: 2px 5px; border-radius: 2px; font-size: 12px; margin-left: 10px;">默认</span>' : ''}
+                            </div>
+                            <div>
+                                ${!address.isDefault ? '<button onclick="setDefaultAddress(' + address.id + ')" style="margin-right: 10px; color: #666;">设为默认</button>' : ''}
+                                <button onclick="editAddress(' + address.id + ')" style="margin-right: 10px; color: #666;">编辑</button>
+                                ${!address.isDefault ? '<button onclick="deleteAddress(' + address.id + ')" style="color: #f44336;">删除</button>' : ''}
+                            </div>
+                        </div>
+                        <div style="margin-top: 5px; color: #666;">${address.address}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 渲染支付方式
+        function renderPaymentMethods() {
+            const container = document.getElementById('payment-methods');
+            
+            const methods = [
+                { id: 1, name: '支付宝', icon: 'fab fa-alipay' },
+                { id: 2, name: '微信支付', icon: 'fab fa-weixin' },
+                { id: 3, name: '银行卡支付', icon: 'fas fa-credit-card' },
+                { id: 4, name: '小米支付', icon: 'fas fa-mobile-alt' }
+            ];
+            
+            let html = '';
+            methods.forEach((method, index) => {
+                html += `
+                    <div style="margin-bottom: 10px;">
+                        <input type="radio" id="payment-${method.id}" name="payment" ${index === 0 ? 'checked' : ''}>
+                        <label for="payment-${method.id}" style="margin-left: 10px;">
+                            <i class="${method.icon}" style="margin-right: 5px;"></i> ${method.name}
+                        </label>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 渲染订单商品
+        function renderOrderItems() {
+            const container = document.getElementById('order-items');
+            
+            let html = '';
+            cart.forEach(item => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                        <div>
+                            <div>${item.name}</div>
+                            <div style="color: #999; font-size: 14px;">x${item.quantity}</div>
+                        </div>
+                        <div>${item.price * item.quantity}元</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 添加新地址
+        function addNewAddress() {
+            const name = prompt('请输入收货人姓名：');
+            if (!name) return;
+            
+            const phone = prompt('请输入手机号：');
+            if (!phone) return;
+            
+            const address = prompt('请输入详细地址：');
+            if (!address) return;
+            
+            alert('地址已添加！');
+            
+            // 在实际应用中，这里应该调用API保存地址
+            // 然后重新渲染地址列表
+            if (document.getElementById('address-list')) {
+                renderAddressList('address-list');
+            }
+            
+            if (document.getElementById('profile-addresses')) {
+                renderAddressList('profile-addresses');
+            }
+        }
+        
+        // 设置默认地址
+        function setDefaultAddress(addressId) {
+            alert('已设为默认地址！');
+            // 在实际应用中，这里应该调用API更新地址
+        }
+        
+        // 编辑地址
+        function editAddress(addressId) {
+            alert('编辑地址功能开发中...');
+        }
+        
+        // 删除地址
+        function deleteAddress(addressId) {
+            if (confirm('确定要删除这个地址吗？')) {
+                alert('地址已删除！');
+                // 在实际应用中，这里应该调用API删除地址
+                // 然后重新渲染地址列表
+                if (document.getElementById('address-list')) {
+                    renderAddressList('address-list');
+                }
+                
+                if (document.getElementById('profile-addresses')) {
+                    renderAddressList('profile-addresses');
+                }
+            }
+        }
+        
+        // 提交订单
+        function submitOrder() {
+            if (cart.length === 0) {
+                alert('购物车是空的，无法提交订单！');
+                return;
+            }
+            
+            // 生成随机订单号
+            const orderNumber = 'MI' + new Date().getFullYear() + 
+                String(new Date().getMonth() + 1).padStart(2, '0') + 
+                String(new Date().getDate()).padStart(2, '0') + 
+                String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+            
+            // 计算订单总额
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? (subtotal >= 99 ? 0 : 10) : 0;
+            const total = subtotal + shipping;
+            
+            // 显示订单号
+            document.getElementById('order-number').textContent = orderNumber;
+            document.getElementById('confirmation-total').textContent = total + '元';
+            
+            // 清空购物车
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // 显示确认页面
+            showPage('confirmation');
+        }
+        
+        // 登录/注册功能
+        function showAuthTab(tab) {
+            const loginTab = document.querySelector('.auth-tab');
+            const registerTab = document.querySelectorAll('.auth-tab')[1];
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+            } else {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+            }
+        }
+        
+        // 登录
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // 简单验证
+            if (!email || !password) {
+                alert('请输入邮箱和密码！');
+                return;
+            }
+            
+            // 模拟API调用
+            setTimeout(() => {
+                // 查找用户
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateUserUI();
+                    showPage('home');
+                    alert('登录成功！');
+                } else {
+                    alert('邮箱或密码错误！');
+                }
+            }, 500);
+        }
+        
+        // 注册
+        function register() {
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // 验证
+            if (!name || !email || !password || !confirmPassword) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('密码至少需要6位！');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('两次输入的密码不一致！');
+                return;
+            }
+            
+            // 检查邮箱是否已注册
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                alert('该邮箱已被注册！');
+                return;
+            }
+            
+            // 模拟API调用
+            setTimeout(() => {
+                // 创建新用户
+                const newUser = {
+                    id: users.length + 1,
+                    name: name,
+                    email: email,
+                    password: password
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserUI();
+                
+                showPage('home');
+                alert('注册成功！');
+            }, 500);
+        }
+        
+        // 退出登录
+        window.logout = function() {
+            if (confirm('确定要退出登录吗？')) {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                updateUserUI();
+                showPage('home');
+                alert('已退出登录！');
+            }
+        };
+        
+        // 更新用户UI
+        function updateUserUI() {
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const profileName = document.getElementById('profile-name');
+            const profileEmail = document.getElementById('profile-email');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                
+                if (profileName) profileName.textContent = currentUser.name;
+                if (profileEmail) profileEmail.textContent = currentUser.email;
+            } else {
+                loginBtn.style.display = 'block';
+                registerBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+                
+                if (profileName) profileName.textContent = '未登录';
+                if (profileEmail) profileEmail.textContent = '请先登录';
+            }
+        }
+        
+        // 加载个人中心数据
+        function loadProfileData() {
+            // 渲染订单历史
+            renderOrderHistory();
+            
+            // 渲染地址
+            renderAddressList('profile-addresses');
+            
+            // 设置当前用户信息
+            if (currentUser) {
+                document.getElementById('profile-name-input').value = currentUser.name;
+                document.getElementById('profile-email-input').value = currentUser.email;
+            }
+        }
+        
+        // 渲染订单历史
+        function renderOrderHistory() {
+            const container = document.getElementById('order-history');
+            
+            // 模拟订单历史数据
+            const orders = [
+                { id: 'MI20230615001', date: '2023-06-15', total: 5999, status: 'delivered', items: ['Xiaomi 13 Ultra'] },
+                { id: 'MI20230610002', date: '2023-06-10', total: 3299, status: 'processing', items: ['Redmi K60 Pro'] },
+                { id: 'MI20230605003', date: '2023-06-05', total: 1999, status: 'delivered', items: ['Redmi Note 12 Turbo'] }
+            ];
+            
+            let html = '';
+            orders.forEach(order => {
+                let statusText, statusClass;
+                
+                switch(order.status) {
+                    case 'delivered':
+                        statusText = '已送达';
+                        statusClass = 'status-delivered';
+                        break;
+                    case 'processing':
+                        statusText = '处理中';
+                        statusClass = 'status-processing';
+                        break;
+                    case 'pending':
+                        statusText = '待处理';
+                        statusClass = 'status-pending';
+                        break;
+                    default:
+                        statusText = '未知';
+                        statusClass = 'status-pending';
+                }
+                
+                html += `
+                    <div class="order-history-item">
+                        <div>
+                            <div style="font-weight: 500;">订单号: ${order.id}</div>
+                            <div style="color: #999; font-size: 14px; margin-top: 5px;">${order.date} | ${order.items.join(', ')}</div>
+                        </div>
+                        <div>
+                            <div style="text-align: right; font-weight: 500;">${order.total}元</div>
+                            <div class="order-status ${statusClass}" style="margin-top: 5px;">${statusText}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 显示个人中心的不同部分
+        function showProfileSection(sectionId) {
+            const sections = document.querySelectorAll('.profile-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.getElementById(sectionId + '-section').classList.add('active');
+            
+            // 更新菜单活动状态
+            const menuLinks = document.querySelectorAll('.profile-menu a');
+            menuLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
